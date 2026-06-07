@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 
 import { readdirSync, statSync, writeFileSync } from 'fs'
-import { join, extname } from 'path'
+import { join, extname, dirname } from 'path'
+import { fileURLToPath } from 'url'
 
-const ROMS_DIR = new URL('../roms', import.meta.url).pathname
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const ROMS_DIR = join(ROOT, 'roms')
 
 const games = []
 
@@ -29,5 +31,5 @@ for (const dir of readdirSync(ROMS_DIR).sort((a, b) => a.localeCompare(b, 'zh-CN
 
 const manifest = { games, total: games.length, updatedAt: new Date().toISOString() }
 
-writeFileSync(join(ROMS_DIR, '..', 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+writeFileSync(join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
 console.log(`Generated manifest.json with ${games.length} games`)
