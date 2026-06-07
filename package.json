@@ -1,0 +1,10 @@
+{
+  "name": "nes-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NES ROM game store for nes-web",
+  "scripts": {
+    "manifest": "node scripts/generate-manifest.mjs"
+  }
+}
