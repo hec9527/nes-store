@@ -1,16 +1,11 @@
 #!/usr/bin/env node
 
-import { readdirSync, statSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'fs'
+import { readdirSync, statSync, writeFileSync } from 'fs'
 import { join, extname, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ROMS_DIR = join(ROOT, 'roms')
-const COVERS_DIR = join(ROOT, 'covers')
-
-if (!existsSync(COVERS_DIR)) {
-  mkdirSync(COVERS_DIR, { recursive: true })
-}
 
 const games = []
 
@@ -24,20 +19,8 @@ for (const dir of readdirSync(ROMS_DIR).sort((a, b) => a.localeCompare(b, 'zh-CN
 
   const nesPath = join(dirPath, nesFile)
 
-  // 使用中文相对路径，保持可直接解析
   const romRelativePath = `roms/${dir}/${nesFile}`
-  const coverRelativePath = `covers/${dir}.jpg`
-
-  // 若源目录存在封面，则拷贝到 covers/<中文名>.jpg
-  const srcCover = join(dirPath, 'cover.jpg')
-  if (existsSync(srcCover)) {
-    const dstCover = join(COVERS_DIR, `${dir}.jpg`)
-    try {
-      copyFileSync(srcCover, dstCover)
-    } catch {
-      // 忽略拷贝失败，仍输出协议要求的相对路径
-    }
-  }
+  const coverRelativePath = `roms/${dir}/cover.jpg`
 
   games.push({
     id: String(games.length + 1),
