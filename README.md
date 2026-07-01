@@ -27,3 +27,11 @@ manifest.json              ← 自动生成的游戏索引
 ```bash
 npm run manifest
 ```
+
+## 订阅使用
+
+请使用一下订阅链接
+
+```zsh
+https://cdn.jsdelivr.net/gh/hec9527/nes-store@master/manifest.json
+```
